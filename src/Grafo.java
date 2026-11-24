@@ -42,12 +42,39 @@ public class Grafo<TIPO> {
         for (Vertice<TIPO> v : vertices) {
             System.out.print(v.getDado() + " -> ");
 
-            // percorre as arestas de saída do vértice v e imprime, a letra do vértice de destino e a distância
+            // percorre as arestas de saída do vértice v e imprime, a letra do vértice de destino e a distância.
             for (Aresta<TIPO> a : v.getArestasSaida()) {
                 System.out.print(a.getFim().getDado() + " (" + a.getPeso() + ") | ");
             }
 
             System.out.println();
         }
+    }
+
+    public void dijkstra(TIPO dadoPartida, TIPO dadoChegada) throws Exception {
+        Vertice<TIPO> partida = getVertice(dadoPartida);
+        Vertice<TIPO> chegada = getVertice(dadoChegada);
+
+        //inicialmente, considero que a distância até todos os vértices é infinita.
+        for (Vertice<TIPO> v : vertices) {
+            v.setDistancia(Double.MAX_VALUE);
+            v.setAnterior(null);
+            v.setVisitado(false);
+        }
+
+        //A distância de um vértice até ele mesmo é 0.
+        partida.setDistancia(0);
+    }
+
+    private Vertice<TIPO> menorNaoVisitado() {
+        Vertice<TIPO> menor = null;
+        for (Vertice<TIPO> v : vertices) {
+            if (!v.isVisitado()) {
+                if (menor == null || v.getDistancia() < menor.getDistancia()) {
+                    menor = v;
+                }
+            }
+        }
+        return menor;
     }
 }
