@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Grafo<TIPO> {
     private ArrayList<Vertice<TIPO>> vertices;
@@ -30,7 +31,7 @@ public class Grafo<TIPO> {
                 return vertices.get(i);
             }
         }
-        throw new Exception("Dado não encontrado");
+        throw new Exception("Ponto " + dado + " não encontrado no mapa.");
     }
 
     public void adicionaRua(double peso, TIPO a, TIPO b) throws Exception {
@@ -51,7 +52,7 @@ public class Grafo<TIPO> {
         }
     }
 
-    public void dijkstra(TIPO dadoPartida, TIPO dadoChegada) throws Exception {
+    public ArrayList<Vertice<TIPO>> dijkstra(TIPO dadoPartida, TIPO dadoChegada) throws Exception {
         Vertice<TIPO> partida = getVertice(dadoPartida);
         Vertice<TIPO> chegada = getVertice(dadoChegada);
 
@@ -80,7 +81,7 @@ public class Grafo<TIPO> {
                 }
             }
         }
-        System.out.println("Distância: " + chegada.getDistancia());
+        return montarCaminho(chegada);
     }
 
     private Vertice<TIPO> menorNaoVisitado() {
@@ -93,5 +94,18 @@ public class Grafo<TIPO> {
             }
         }
         return menor;
+    }
+
+    private ArrayList<Vertice<TIPO>> montarCaminho(Vertice<TIPO> chegada) {
+        ArrayList<Vertice<TIPO>> caminho = new ArrayList<>();
+        Vertice<TIPO> atual = chegada;
+
+        while (atual != null) {
+            caminho.add(atual);
+            atual = atual.getAnterior();
+        }
+        Collections.reverse(caminho);
+
+        return caminho;
     }
 }

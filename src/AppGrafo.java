@@ -1,13 +1,16 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class AppGrafo {
     public static void main(String[] args) throws Exception {
 
+        Scanner sc = new Scanner(System.in);
         Grafo<String> grafo = new Grafo<String>();
 
         String[] vertices = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "X"};
         for (int i = 0; i < vertices.length; i++) {
             grafo.adicionaVertice(vertices[i]);
         }
-
 
         grafo.adicionaRua(300, "A", "B");
         grafo.adicionaRua(47, "B", "C");
@@ -36,8 +39,29 @@ public class AppGrafo {
         grafo.adicionaRua(107, "U", "X");
         grafo.adicionaRua(317, "X", "A");
 
-        grafo.imprimir();
-        grafo.dijkstra("Q", "V");
-        grafo.dijkstra("A", "P");
+
+        System.out.print("Ponto de partida: ");
+        String partida = sc.nextLine().trim().toUpperCase();
+
+        System.out.print("Ponto de chegada: ");
+        String chegada = sc.nextLine().trim().toUpperCase();
+
+
+        try {
+            ArrayList<Vertice<String>> caminho = grafo.dijkstra(partida, chegada);
+
+            for (int i = 0; i < caminho.size(); i++) {
+                System.out.print(caminho.get(i).getDado());
+                if (i < caminho.size() - 1) {
+                    System.out.print(" -> ");
+                }
+            }
+            System.out.println();
+            System.out.println("Distância total: " + caminho.get(caminho.size() - 1).getDistancia());
+
+        } catch (Exception e) {
+           throw new Exception("Erro: " + e.getMessage());
+        }
+
     }
 }
