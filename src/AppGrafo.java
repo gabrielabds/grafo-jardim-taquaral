@@ -37,5 +37,7 @@ public class AppGrafo {
         grafo.adicionaRua(317, "X", "A");
 
         grafo.imprimir();
+        grafo.dijkstra("Q", "V");
+        grafo.dijkstra("A", "P");
     }
 }

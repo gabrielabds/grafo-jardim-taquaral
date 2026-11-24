@@ -64,6 +64,23 @@ public class Grafo<TIPO> {
 
         //A distância de um vértice até ele mesmo é 0.
         partida.setDistancia(0);
+        while (!chegada.isVisitado()) {
+            Vertice<TIPO> atualEsquina = menorNaoVisitado();
+            atualEsquina.setVisitado(true);
+
+            for (Aresta<TIPO> a : atualEsquina.getArestasSaida()) {
+                Vertice<TIPO> vizinho = a.getFim();
+
+                if (!vizinho.isVisitado()) {
+                    double novaDistancia = atualEsquina.getDistancia() + a.getPeso();
+                    if (novaDistancia < vizinho.getDistancia()) {
+                        vizinho.setDistancia(novaDistancia);
+                        vizinho.setAnterior(atualEsquina);
+                    }
+                }
+            }
+        }
+        System.out.println("Distância: " + chegada.getDistancia());
     }
 
     private Vertice<TIPO> menorNaoVisitado() {
