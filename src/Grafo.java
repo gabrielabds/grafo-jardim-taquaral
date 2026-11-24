@@ -33,4 +33,21 @@ public class Grafo<TIPO> {
         throw new Exception("Dado não encontrado");
     }
 
+    public void adicionaRua(double peso, TIPO a, TIPO b) throws Exception {
+        adicionaAresta(peso, a, b);
+        adicionaAresta(peso, b, a);
+    }
+
+    public void imprimir() {
+        for (Vertice<TIPO> v : vertices) {
+            System.out.print(v.getDado() + " -> ");
+
+            // percorre as arestas de saída do vértice v e imprime, a letra do vértice de destino e a distância
+            for (Aresta<TIPO> a : v.getArestasSaida()) {
+                System.out.print(a.getFim().getDado() + " (" + a.getPeso() + ") | ");
+            }
+
+            System.out.println();
+        }
+    }
 }
