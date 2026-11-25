@@ -72,7 +72,7 @@ public class Grafo<TIPO> {
             for (Aresta<TIPO> a : atualEsquina.getArestasSaida()) {
                 Vertice<TIPO> vizinho = a.getFim();
 
-                if (!vizinho.isVisitado()) {
+                if (!vizinho.isVisitado() && !a.isInterditada()) {
                     double novaDistancia = atualEsquina.getDistancia() + a.getPeso();
                     if (novaDistancia < vizinho.getDistancia()) {
                         vizinho.setDistancia(novaDistancia);
@@ -81,6 +81,11 @@ public class Grafo<TIPO> {
                 }
             }
         }
+        // se a distância da chegada continua infinita, não existe caminho
+        if (chegada.getDistancia() == Double.MAX_VALUE) {
+            return new ArrayList<>();   // devolve uma lista vazia = "sem caminho"
+        }
+
         return montarCaminho(chegada);
     }
 
@@ -107,5 +112,14 @@ public class Grafo<TIPO> {
         Collections.reverse(caminho);
 
         return caminho;
+    }
+
+    private Aresta<TIPO> buscarAresta(Vertice<TIPO> inicio, Vertice<TIPO> fim) {
+       for (Aresta<TIPO> a : inicio.getArestasSaida()){
+            if (a.getFim() == fim){
+                return a;
+            }
+        }
+       return null;
     }
 }
