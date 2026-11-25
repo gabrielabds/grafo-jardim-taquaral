@@ -115,11 +115,54 @@ public class Grafo<TIPO> {
     }
 
     private Aresta<TIPO> buscarAresta(Vertice<TIPO> inicio, Vertice<TIPO> fim) {
-       for (Aresta<TIPO> a : inicio.getArestasSaida()){
-            if (a.getFim() == fim){
+        for (Aresta<TIPO> a : inicio.getArestasSaida()) {
+            if (a.getFim() == fim) {
                 return a;
             }
         }
-       return null;
+        return null;
+    }
+
+    public double calcularDistancia(ArrayList<Vertice<TIPO>> caminho) {
+        double total = 0;
+
+        for (int i = 0; i < caminho.size() - 1; i++) {
+            Vertice<TIPO> atual = caminho.get(i);
+            Vertice<TIPO> proximo = caminho.get(i + 1);
+            Aresta<TIPO> rua = buscarAresta(atual, proximo);
+            total += rua.getPeso();
+        }
+
+        return total;
+    }
+
+    public ArrayList<Vertice<TIPO>> segundoCaminho(TIPO dadoPartida, TIPO dadoChegada, ArrayList<Vertice<TIPO>> primeiro) throws Exception {
+        ArrayList<Vertice<TIPO>> melhor = new ArrayList<>();   // começa vazio = "ainda não achei"
+        double melhorDistancia = Double.MAX_VALUE;              // começa infinito
+
+        for (int i = 0; i < primeiro.size() - 1; i++) {
+            Vertice<TIPO> atual = primeiro.get(i);
+            Vertice<TIPO> proximo = primeiro.get(i + 1);
+            Aresta<TIPO> rua = buscarAresta(atual, proximo);
+
+            // 1. fechar a rua para calcular outras rotas
+            rua.setInterditada(true);
+
+            // roda o Dijkstra de novo e guardar o resultado numa variável
+            ArrayList<Vertice<TIPO>> segundaOpcao = dijkstra(dadoPartida, dadoChegada);
+
+            rua.setInterditada(false);
+
+            if (!segundaOpcao.isEmpty()) {
+                double alternativa = calcularDistancia(segundaOpcao);
+                if (alternativa < melhorDistancia) {
+                    melhorDistancia = alternativa;
+                    melhor = segundaOpcao;
+                }
+
+            }
+        }
+
+        return melhor;
     }
 }

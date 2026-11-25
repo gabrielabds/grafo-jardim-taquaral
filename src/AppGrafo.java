@@ -7,11 +7,13 @@ public class AppGrafo {
         Scanner sc = new Scanner(System.in);
         Grafo<String> grafo = new Grafo<String>();
 
+        // cadastra os pontos do mapa do Jardim Taquaral
         String[] vertices = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "X"};
         for (int i = 0; i < vertices.length; i++) {
             grafo.adicionaVertice(vertices[i]);
         }
 
+        // cadastra as ruas (cada uma nos dois sentidos) com a distância em metros
         grafo.adicionaRua(300, "A", "B");
         grafo.adicionaRua(47, "B", "C");
         grafo.adicionaRua(62, "C", "D");
@@ -39,6 +41,7 @@ public class AppGrafo {
         grafo.adicionaRua(107, "U", "X");
         grafo.adicionaRua(317, "X", "A");
 
+        // grafo.imprimir();
 
         System.out.print("Ponto de partida: ");
         String partida = sc.nextLine().trim().toUpperCase();
@@ -46,22 +49,43 @@ public class AppGrafo {
         System.out.print("Ponto de chegada: ");
         String chegada = sc.nextLine().trim().toUpperCase();
 
-
         try {
-            ArrayList<Vertice<String>> caminho = grafo.dijkstra(partida, chegada);
+            ArrayList<Vertice<String>> caminho1 = grafo.dijkstra(partida, chegada);
 
-            for (int i = 0; i < caminho.size(); i++) {
-                System.out.print(caminho.get(i).getDado());
-                if (i < caminho.size() - 1) {
-                    System.out.print(" -> ");
+            if (caminho1.isEmpty()) {
+                System.out.println("Não existe caminho entre " + partida + " e " + chegada + ".");
+            } else {
+                // calcula a distância ANTES de rodar o segundo caminho
+                double distancia1 = grafo.calcularDistancia(caminho1);
+                ArrayList<Vertice<String>> caminho2 = grafo.segundoCaminho(partida, chegada, caminho1);
+
+                System.out.println("\nOpção 1 (menor caminho):");
+                imprimirCaminho(caminho1, distancia1);
+
+                if (!caminho2.isEmpty()) {
+                    System.out.println("\nOpção 2:");
+                    imprimirCaminho(caminho2, grafo.calcularDistancia(caminho2));
+                } else {
+                    System.out.println("\nNão existe um segundo caminho.");
                 }
             }
-            System.out.println();
-            System.out.println("Distância total: " + caminho.get(caminho.size() - 1).getDistancia());
 
         } catch (Exception e) {
-           throw new Exception("Erro: " + e.getMessage());
+            System.out.println("Erro: " + e.getMessage());
         }
 
+        sc.close();
+    }
+
+    // imprime o trajeto ponto a ponto e a distância total
+    public static void imprimirCaminho(ArrayList<Vertice<String>> caminho, double distancia) {
+        for (int i = 0; i < caminho.size(); i++) {
+            System.out.print(caminho.get(i).getDado());
+            if (i < caminho.size() - 1) {
+                System.out.print(" -> ");
+            }
+        }
+        System.out.println();
+        System.out.println("Distância total: " + distancia + " metros");
     }
 }
